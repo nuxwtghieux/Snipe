@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Join Roblox Game</title>
+</head>
+<body style="text-align:center; padding:50px; background:#1a1a2e; color:white; font-family:Arial;">
+    <h1>🎮 Đang vào game...</h1>
+    <p id="status">Đang kết nối...</p>
+    
+    <script>
+        const PLACE_ID = "88323040672117";
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('jobid');
+        
+        if (jobId) {
+            const link = "roblox://experiences/start?placeId=" + PLACE_ID + "&gameInstanceId=" + jobId;
+            window.location.href = link;
+            
+            setTimeout(function() {
+                document.getElementById('status').innerHTML = 
+                    'Chưa mở được? <a href="' + link + '" style="color:#00ff00;">Click vào đây</a><br><br>' +
+                    '<small>JobId: ' + jobId + '</small>';
+            }, 3000);
+        } else {
+            document.getElementById('status').innerHTML = "❌ Thiếu JobId!";
+        }
+    </script>
+</body>
+</html>
