@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <title>Join Roblox Game</title>
-</head>
-<body style="text-align:center; padding:50px; background:#1a1a2e; color:white; font-family:Arial;">
-    <h1>🎮 Đang vào game...</h1>
-    <p id="status">Đang kết nối...</p>
+<head><meta charset="UTF-8"><title>Join Roblox</title></head>
+<body style="text-align:center;padding:50px;background:#1a1a2e;color:white;font-family:Arial;">
+<h1>🎮 Đang vào game...</h1>
+<p id="s">Đang kết nối...</p>
+<script>
+var p="88323040672117";
+var j=new URLSearchParams(window.location.search).get('jobid');
+if(j){
+    var l="roblox://experiences/start?placeId="+p+"&gameInstanceId="+j;
     
-    <script>
-        const PLACE_ID = "88323040672117";
-        const urlParams = new URLSearchParams(window.location.search);
-        const jobId = urlParams.get('jobid');
-        
-        if (jobId) {
-            const link = "roblox://experiences/start?placeId=" + PLACE_ID + "&gameInstanceId=" + jobId;
-            window.location.href = link;
-            
-            setTimeout(function() {
-                document.getElementById('status').innerHTML = 
-                    'Chưa mở được? <a href="' + link + '" style="color:#00ff00;">Click vào đây</a><br><br>' +
-                    '<small>JobId: ' + jobId + '</small>';
-            }, 3000);
-        } else {
-            document.getElementById('status').innerHTML = "❌ Thiếu JobId!";
-        }
-    </script>
+    // Cách 1: Dùng window.open
+    window.open(l, "_self");
+    
+    // Cách 2: Tạo iframe ẩn
+    var iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = l;
+    document.body.appendChild(iframe);
+    
+    setTimeout(function(){
+        document.getElementById('s').innerHTML='Chưa mở được? <a href="'+l+'" style="color:#0f0;">Click đây</a><br><small>JobId: '+j+'</small>';
+    },3000);
+}
+</script>
 </body>
 </html>
